@@ -1,0 +1,14 @@
+Bài 1: Tính tổng tiền thi công của 1 dự án cụ thể
+
+CREATE OR REPLACE FUNCTION get_sum (dno NVARCHAR2(4)) RETURN NUMBER
+IS 
+	total NUMBER;
+	variable NUMBER;
+BEGIN
+	total :=0;
+FOR variable IN
+	(SELECT TIENTHICONG FROM ChiTietThiCong WHERE MADUAN=dno )
+LOOP
+	total := total + variable.TIENTHICONG;
+ENDLOOP
+	RETURN total;

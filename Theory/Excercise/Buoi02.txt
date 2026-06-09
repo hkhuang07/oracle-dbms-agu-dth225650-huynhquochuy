@@ -1,0 +1,31 @@
+
+RÀNG BUỘC
+-	add constraint ck_phai check (phai in (0,1),    hoặc “phai in (‘nam’, ‘nu’)”
+-	add constraint ck_tel check(regexp_like(tel, ‘\(\d{3}\) \d{3}-\d{4}’) );
+-	add constraint ck_mucphi check(mucphi>0);
+
+-	add constraint ck_makho check(regexp_like(MaKho,'KH\d{3}')),
+-	add constraint ck_makho check(regexp_like(MaKho,'^KH\d{3}$'))
+
+- 	check(regexp_like(SoHD,'\d{3}')),
+-	check(TriGia >0);
+
+create table TheBH
+(
+  MaLoai nvarchar2(4) constraint MaLoai_FK references LoaiBH(MaLoai),
+  MaKH nvarchar2(4) constraint MaKH_FK references KH(MaKH),
+  NgayBD Date,n
+  ThoiHan integer,
+  constraint KhoaChinh primary key (MaLoai,MaKH, NgayBD)
+);
+
+
+create table ChiTietHD
+(
+  SoHD nvarchar2(4) constraint SOHD_FK references HOADON(SOHD),
+  MAKH nvarchar2(4) constraint MaKH_FK references KhachHang(MAKH),
+  SoLuong Integer,
+  DonGia Integer,
+  ThanhTien Integer,
+  constraint KhoaChinh primary key (SoHD,MAKH)
+);
